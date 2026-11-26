@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-18
-updated_by: Ryan (Claude, Gate 2.5 slides session)
+updated: 2026-11-26
+updated_by: Ryan (Claude, showcase library session)
 ---
 # Project brief
 
@@ -39,6 +39,7 @@ A cart on a rail is driven by a stepper motor through an Arduino Mega 2560. One 
 - Team code and run logs: `etwan007/ENGT480` (`main`, experiment branches, `logs` branch). See [subsystems/repos-and-pi-workflow.md](subsystems/repos-and-pi-workflow.md).
 - Barney's Claude work branches: `TheBarnyard/ChatGPT-Pendulum-Project`.
 - Some scripts exist only on the Pi in the legacy `~/Desktop/GitHub Repository/ENGT481` checkout. See [open-questions.md](open-questions.md).
+- Presenting: the [Pendulum Showcase](https://claude.ai/artifact/1M9sJuMi9zMhFWJBAFdou3) artifact (2026-11-26) holds every video, MuJoCo render, interactive sim and math chapter, grouped by arm count; one link for laptop and phone. Source in project files `Showcase/`. See [session](sessions/2026/11/2026-11-26_1452_Barney_showcase-library.md).
 
 ## Read next
 
