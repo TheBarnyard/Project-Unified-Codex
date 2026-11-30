@@ -119,3 +119,14 @@ From the parts list, with the hub parts placed from each arm's END shaft ([sessi
 | 3 (no shaft/collars) | 300 mm | 132.5 g | 228.8 mm | 9.385e-4 kg m² | 1.023 s |
 
 Conflict: as a double these give P1 5.210, P2 3.026, J2r 0.689, H 0.605; the 2026-11-04 rig fit above gives 5.225, 2.015, 0.451, 0.403. Arm 1 agrees; arm 2's first moment is about 50 % higher than the fit, and the 3 s prediction error on the 11-04 run is 13.7 / 19.0 deg vs 1.7 / 2.7. See [open questions](open-questions.md) #25. Used by `PythonMaster2_swingup_V2b_D_NewArms.py` (`--model new`) and `PythonMaster3_triple_NewArms.py`.
+
+## Aluminum arm 1, hypothetical (2026-11-30) [SIM]
+`arm_1_3dp` machined from 6061-T6511 (2.70 g/cm³) in the STL's shape (51 445 mm³, solid); everything else on arm 1 and arm 2 unchanged. Swapped into the 2026-11-20 arm 1 above ([session](sessions/2026/11/2026-11-30_1806_Barney_aluminum-arm-1.md), `DoubleSwingUp_Alu/tools/alu_values.py`).
+
+| | Printed | Aluminum |
+|---|---|---|
+| Main arm part | 34.5 g | 138.9 g |
+| Arm 1 | 165.4 g, CoM 169.1 mm, Icm 3.586e-4 kg m² | 269.8 g, CoM 142.2 mm, Icm 1.1305e-3 kg m² |
+| Hanging period arm 1 alone | 0.856 s | 0.831 s |
+| P1 / P2 / J2r / H, new values | 5.210 / 3.026 / 0.689 / 0.605 | 5.401 / 2.691 / 0.613 / 0.538 (`--model alu`) |
+| Same, 11-04 fit (J1 0.01205 assumed) | 5.225 / 2.015 / 0.451 / 0.403 | 5.415 / 1.792 / 0.401 / 0.358 (`--model alufit`) |

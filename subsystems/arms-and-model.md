@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-15
+updated: 2026-11-30
 updated_by: Ryan (Claude, triple RL session)
 ---
 # Arms, model, system ID and digital twin
@@ -11,6 +11,7 @@ updated_by: Ryan (Claude, triple RL session)
 - **How the arms couple (Barney, 2026-10-29):** each arm pivots on its small Ø8 hole (M4 set screw). Arm 1's small hole clamps on the cart shaft (cart side carries TX1). Arm 1's hub (608 in the shaft holder, MT6701, XIAO = TX2, LiPo) is joint 2: the joint-2 shaft runs through that bearing, its magnet sits in arm 1's sensor mount, and it is clamped in arm 2's small hole, so it turns with arm 2. Arm 2 hangs on arm 1's shaft-holder side. Arm 2's hub electronics are for a future joint 3; no shaft there yet. CoM is far from each arm's pivot.
 - **Mass properties (model from STLs + weights; single-arm period matches the rig within 3 %):** see [params.md](../params.md#new-arms-mass-properties-stls--measured-weights-2026-10-29). Viewer and downloads: [New Pendulum Arms](https://claude.ai/artifact/8SnLwfoxa9DyULJxHKt21b).
 - Arm 2: old second arm.
+- **Aluminum arm 1 (hypothetical, 2026-11-30):** 6061 main part 138.9 g, arm 1 269.8 g. Old plans and gains fail on it in the twin; re-made plans/gains work. Scripts `DoubleSwingUp_Alu/` (`--model alu|alufit`), `TripleBalance_Alu/` (`--arms alu`). See [params.md](../params.md) and [session](../sessions/2026/11/2026-11-30_1806_Barney_aluminum-arm-1.md).
 - The mechanical team is updating the arms; more changes expected.
 
 ## Model
