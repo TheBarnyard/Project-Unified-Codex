@@ -39,3 +39,6 @@ Barney: updated best double swing-up and updated ArduinoSlave.ino to test on the
 ## Open questions and next steps
 - Rig: flash, probe, run with and without `--fine-timing`; does the cart step count stay right across /64 <-> /8 switches; smoother/quieter reversals? ([open question 26](../../../open-questions.md))
 - Arm model choice still open (question 25).
+
+## Added 15:27 UTC
+- Barney asked for the angle diagnostic in the same folder: `AngleSensorDiagnostic.py` (unchanged copy, sha256 8516940a…) added to `DoubleSwingUp_Fine/`, commit 2bad10d. Install link now uses 2bad10d.
