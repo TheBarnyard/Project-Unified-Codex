@@ -1,0 +1,41 @@
+---
+type: session
+date: 2026-11-30
+time: 15:01 (UTC)
+member: Barney
+ai: Claude project thread
+topics: [swing-up, cart-arduino]
+status: done
+pages_applied: yes
+transcript: transcripts/2026/11/2026-11-30_1501_Barney_fine-timing-swingup-arduinoslave.md
+---
+# Fine (/8) motor timing for the double swing-up and ArduinoSlave
+
+## Goal
+Barney: updated best double swing-up and updated ArduinoSlave.ino to test on the Pi, outside the main repo, with all the commands. Source: a friend's AI added an optional /8 Timer3 mode ("fine timing") to a double PythonMaster (V2b + Sensor Server based) and to ArduinoSlave.
+
+## What happened
+- Base = `PythonMaster2_swingup_V2b_D_NewArms.py` (2026-11-20, newest double; has `--model new|fit|b10..b50`, so V2b_D behaviour is inside it).
+- Ported only the timer part into `PythonMaster2_swingup_V2b_D_NewArms_Fine.py` (generator `tools/make_fine.py`). The friend's Sensor Server / WebSocket angle source and DTR reset were NOT taken.
+- `ArduinoSlave_Fine.ino` = friend's sketch + ISR fix (`volatile int8_t direction`, `volatile int16_t position`, position copied inside `noInterrupts()/interrupts()`).
+- Code: TheBarnyard/ChatGPT-Pendulum-Project branch `claude/project-thread-6toffa`, folder `DoubleSwingUp_Fine/`, commit 8e1a054 (install link) / 7361981 (README). Copy in project files `DoubleSwingUp_Fine/`. Pi folder `~/Desktop/DoubleSwingUpFine`.
+
+## Findings
+- Protocol: magnitude 1..65535 = /64 (125 kHz step clock); 0x10000 + top = /8 (1 MHz). Probe 0x2FFFF -> reply `TMR8`, no motor enable. Script picks /8 when step rate >= 1e6/65536 Hz (about 1.5 mm/s); holds +/-65535 stay /64. [SIM]
+- New sketch enables the motor on the first motion/hold command (old: any first 4 bytes). Old scripts behave the same with it. [SIM]
+- Speed quantisation: worst speed error 0-1 m/s 41 mm/s (/64) -> 4.7 mm/s (/8); twin run rms 2.40 -> 0.31 mm/s. This should remove the ~0.83 m/s effective speed cap from timer steps noted in [cart-arduino](../../../subsystems/cart-arduino.md). [SIM]
+- Compiles for ATmega2560 (avr-gcc 7.3 + ArduinoCore-avr): 3838 B flash. arduino-cli itself could not download the core in the cloud; the Pi does the real compile. [SIM]
+- Fake Mega (`tools/fake_mega_test.py` + `fake_mega_fine.py`): all pass, incl. legacy sketch refusing the probe cleanly and the travel model matching step counts with streamed /8 commands. [SIM]
+- Twin (NA same_3.5s, new arms, `tools/twin_fine_check.py`): new sketch flag off = identical runs to old sketch; clean 8/8 both; rig-like radio 15/115 (off) vs 16/125 (on) catches. Fine timing does not change catch rate in the twin; radio dominates. One `--fine-timing` run braked 4 mm past the 0.40 m soft limit after a cart-limit abort at -0.368 m (same seed off: just inside). [SIM]
+- Twin gotcha: twin_runner sets `sys.argv = [script]`, so flags must be patched in (`FINE_TIMING = args.fine_timing` -> `True`).
+
+## Dead ends
+- arduino-cli core install in the cloud: downloads.arduino.cc blocked; used avr-gcc + ArduinoCore-avr from GitHub instead.
+
+## Changed
+- Code: ChatGPT-Pendulum-Project `claude/project-thread-6toffa` `DoubleSwingUp_Fine/` (8e1a054, 7361981).
+- Firmware flashed: none yet (Barney to flash `ArduinoSlave_Fine` on the Mega).
+
+## Open questions and next steps
+- Rig: flash, probe, run with and without `--fine-timing`; does the cart step count stay right across /64 <-> /8 switches; smoother/quieter reversals? ([open question 26](../../../open-questions.md))
+- Arm model choice still open (question 25).

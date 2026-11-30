@@ -1,0 +1,5 @@
+# Transcript (condensed): fine timing double swing-up + ArduinoSlave, 2026-11-30
+
+**Barney:** For now, just give me an updated version of our best double swing-up and an updated version of our ArduinoSlave.ino to test on the Pi. It can be in one of the older test areas, just not in our main GitHub area. Give me all the code to get and use the code. (Attached: a friend's `PythonMaster_fine.py` and `ArduinoSlave_fine.ino` with an optional /8 Timer3 "fine timing" mode.)
+
+**Claude:** Picked the NewArms double (2026-11-20) as base and ported only the fine-timing part into `PythonMaster2_swingup_V2b_D_NewArms_Fine.py` (`--fine-timing`, off = same as before). Made `ArduinoSlave_Fine.ino` (friend's sketch + volatile/atomic position fix), compile-checked for the Mega 2560. Tested with a fake Mega (all pass) and the twin (flag off identical to today; with the flag 8x finer speed steps, same catch rate). Pushed to ChatGPT-Pendulum-Project `claude/project-thread-6toffa` `DoubleSwingUp_Fine/` and project files, with Pi commands: download with curl + sha256sum, flash with arduino-cli (arduino:avr:mega, /dev/ttyACM0), run with and without `--fine-timing`.

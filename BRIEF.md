@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-26
-updated_by: Ryan (Claude, showcase library session)
+updated: 2026-11-30
+updated_by: Ryan (Claude, fine timing session)
 ---
 # Project brief
 
@@ -32,6 +32,7 @@ A cart on a rail is driven by a stepper motor through an Arduino Mega 2560. One 
 - **Gate 2.5 presentation:** slides 5.5, 5.6 and 5.6 (cont.: HTML twin as a mask for MuJoCo) + Works Cited [8]-[14] built 2026-11-18, project files `Gate2.5/` ([session](sessions/2026/11/2026-11-18_1238_Barney_gate-2.5-slides-5.5-5.6.md)).
 - **PUC:** this codex was set up 2026-10-28.
 - **NewArms script copies (2026-11-20):** `PythonMaster2_swingup_V2b_D_NewArms.py` (double, `--model new|fit`, 4 re-planned paths) and `PythonMaster3_triple_NewArms.py` (`--arms new|old`) use Barney's arm estimates (arm 1 165 g / 169 mm, arm 2 174 g / 210 mm, arm 3 132 g / 229 mm). Arm 1 matches the rig; arm 2 disagrees ~50 % with the 11-04 fit, so it is unclear which double model to run until arm 2 is checked ([open question 25](open-questions.md)). ChatGPT-Pendulum-Project `claude/project-thread-evv7sw`. See [session](sessions/2026/11/2026-11-20_1855_Barney_newarms-double-triple-scripts.md).
+- **Fine motor timing (2026-11-30):** `PythonMaster2_swingup_V2b_D_NewArms_Fine.py --fine-timing` + `ArduinoSlave_Fine.ino` (/8 Timer3, 8x finer cart speed steps, ISR position fix). Off = same as NewArms. Twin: same catch rate [SIM]; not yet on the rig. ChatGPT-Pendulum-Project `claude/project-thread-6toffa` `DoubleSwingUp_Fine/`. See [session](sessions/2026/11/2026-11-30_1501_Barney_fine-timing-swingup-arduinoslave.md).
 - **Math teaching pages:** [Math/](Math/README.md) for single, double (both checked against the team's scripts) and triple (assumed rig), 2026-10-29.
 
 ## Where things live
