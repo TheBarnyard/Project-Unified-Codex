@@ -42,3 +42,9 @@ Barney: updated best double swing-up and updated ArduinoSlave.ino to test on the
 
 ## Added 15:27 UTC
 - Barney asked for the angle diagnostic in the same folder: `AngleSensorDiagnostic.py` (unchanged copy, sha256 8516940a…) added to `DoubleSwingUp_Fine/`, commit 2bad10d. Install link now uses 2bad10d.
+
+## First rig runs, 2026-11-30 10:25 and 10:35 local (added 15:50 UTC)
+- `swingup_double_20261130_102541_391446.csv` and `..._103523_260785.csv` (Pi `~/Desktop/DoubleSwingUpFine/run_logs`, copies in project files `DoubleSwingUp_Fine/rig_runs_20261130/`). Both `--fine-timing` on (probe passed, so ArduinoSlave_Fine is on the Mega), model new, NA same_3.5s, sends 2.
+- During the swing, the Mega counted the cart at -0.32 m and up to 1.0 m/s (speed limit; fine timing removes the old ~0.83 m/s quantisation cap), but arm 1 raw stayed exactly 3302/3305 and the joint within ±6 counts for the whole 0.7-0.8 s [HW log]. Aborts: k=68 joint frames missing; k=78 err 35.8°. Ctrl+C later.
+- In RECOVER the joint swung >100° from ~0.9 s after swing start, while arm 1 stayed at exactly its hanging count until ~6.2 s (same timing in both runs) [HW log]. Radio ages 2-40 ms, valid; Pi loop <11 ms.
+- Either the cart did not move during the swing or the angle readings froze; arm 1 (TX1) reading frozen or arm 1 jammed [HYP]. Asked Barney what the cart did, the motor LED, an AngleSensorDiagnostic hand-swing check of slot 1, and one run without `--fine-timing`.
