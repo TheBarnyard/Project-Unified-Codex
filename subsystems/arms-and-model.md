@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-30
-updated_by: Ryan (Claude, triple RL session)
+updated: 2026-12-02
+updated_by: Ryan (Claude, aluminum arm 1 model session)
 ---
 # Arms, model, system ID and digital twin
 
@@ -12,7 +12,8 @@ updated_by: Ryan (Claude, triple RL session)
 - **How the arms couple (Barney, 2026-10-29):** each arm pivots on its small Ø8 hole (M4 set screw). Arm 1's small hole clamps on the cart shaft (cart side carries TX1). Arm 1's hub (608 in the shaft holder, MT6701, XIAO = TX2, LiPo) is joint 2: the joint-2 shaft runs through that bearing, its magnet sits in arm 1's sensor mount, and it is clamped in arm 2's small hole, so it turns with arm 2. Arm 2 hangs on arm 1's shaft-holder side. Arm 2's hub electronics are for a future joint 3; no shaft there yet. CoM is far from each arm's pivot.
 - **Mass properties (model from STLs + weights; single-arm period matches the rig within 3 %):** see [params.md](../params.md#new-arms-mass-properties-stls--measured-weights-2026-10-29). Viewer and downloads: [New Pendulum Arms](https://claude.ai/artifact/8SnLwfoxa9DyULJxHKt21b).
 - Arm 2: old second arm.
-- **Aluminum arm 1 (hypothetical, 2026-11-30):** 6061 main part 138.9 g, arm 1 269.8 g. Old plans and gains fail on it in the twin; re-made plans/gains work. Scripts `DoubleSwingUp_Alu/` (`--model alu|alufit`), `TripleBalance_Alu/` (`--arms alu`). See [params.md](../params.md) and [session](../sessions/2026/11/2026-11-30_1806_Barney_aluminum-arm-1.md).
+- **Aluminum arm 1 (hypothetical, 2026-11-30):** ~~6061 main part 138.9 g, arm 1 269.8 g.~~ Superseded 2026-12-02 by [aluminum arm 1 model](../sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): the real body follows the drawing truss, 82.3 g. Old plans and gains fail on it in the twin; re-made plans/gains work. Scripts `DoubleSwingUp_Alu/` (`--model alu|alufit`), `TripleBalance_Alu/` (`--arms alu`). See [params.md](../params.md) and [session](../sessions/2026/11/2026-11-30_1806_Barney_aluminum-arm-1.md).
+- **Aluminum arm 1 model (2026-12-02) [SIM]:** 6061 body from `arm_1.pdf` + every part (prints, bearings, shaft, collars, magnet, MT6701, XIAO, BT2.0 battery + velcro strap, screws, wires). Arm 1 link 146.4 g, CoM 134.9 mm; joint-2 shaft assembly 46.4 g (separate body, turns with arm 2); both rigid 192.8 g, CoM 150.6 mm, period 0.853 s. MJCF + meshes in the Claude project folder `ArmAlu1Model/`, [viewer](https://claude.ai/artifact/AywA6Q9AwzNKMnrdpQRsLC). Numbers: [params.md](../params.md#aluminum-arm-1-model-from-the-drawing-2026-12-02-sim). Shaft mount shape and several small masses are estimates; body 82.3 g vs ~92 g estimate, see [open question 28](../open-questions.md).
 - The mechanical team is updating the arms; more changes expected.
 
 ## Model
