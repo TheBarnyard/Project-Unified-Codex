@@ -121,18 +121,18 @@ From the parts list, with the hub parts placed from each arm's END shaft ([sessi
 Conflict: as a double these give P1 5.210, P2 3.026, J2r 0.689, H 0.605; the 2026-11-04 rig fit above gives 5.225, 2.015, 0.451, 0.403. Arm 1 agrees; arm 2's first moment is about 50 % higher than the fit, and the 3 s prediction error on the 11-04 run is 13.7 / 19.0 deg vs 1.7 / 2.7. See [open questions](open-questions.md) #25. Used by `PythonMaster2_swingup_V2b_D_NewArms.py` (`--model new`) and `PythonMaster3_triple_NewArms.py`.
 
 ## Aluminum arm 1 model from the drawing (2026-12-02) [SIM]
-6061 body from `arm_1.pdf` (truss, 82.3 g at 2.70 g/cm³) + every part, prints PLA at 1.24 g/cm³. Arm frame: X from the pivot toward joint 2 (200 mm), Z + toward the shaft mount / arm 2. Files: Claude project folder `ArmAlu1Model/` (`out/mass_properties.json` has full tensors). [Session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md).
+Rev 2 (same day): 6061 body from the CAD `arm_1.stp` (30 553 mm³, 82.5 g at 2.70 g/cm³; the `arm_1.pdf` drawing body agrees within 0.5 %) + every part, prints PLA at 1.24 g/cm³ (PLA confirmed by Barney), shaft mount `arm_shaft_holder-v2` 4.31 g, two 1/4 in thin velcro ties. Arm frame: X from the pivot toward joint 2 (200 mm), Z + toward the shaft mount / arm 2. Files: Claude project folder `ArmAlu1Model/` (`out/mass_properties.json` has full tensors). [Session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md).
 
 | Body | Mass | CoM from pivot (X, Z) | I about pivot (swing) | I about CoM (swing) | Hanging period |
 |---|---|---|---|---|---|
-| Arm 1 link (turns with arm 1) | 146.40 g | 134.94 mm, 1.13 mm | 3.3870e-3 kg m² | 7.2143e-4 kg m² | 0.831 s |
+| Arm 1 link (turns with arm 1) | 144.61 g | 134.72 mm, 1.06 mm | 3.3440e-3 kg m² | 7.1921e-4 kg m² | 0.831 s |
 | Joint-2 shaft assembly (shaft, 2 collars, magnet, 2 inner rings; turns with arm 2) | 46.37 g | 200.00 mm, 7.52 mm | 1.8559e-3 | 1.135e-6 | |
-| Both rigid (arm 2 off) | 192.76 g | 150.59 mm, 2.67 mm | 5.2429e-3 | 8.7163e-4 | 0.853 s |
+| Both rigid (arm 2 off) | 190.98 g | 150.57 mm, 2.63 mm | 5.1999e-3 | 8.6996e-4 | 0.853 s |
 
-With ABS prints (`--abs`): shaft mount 4.2 g and the other prints at 1.04 g/cm³. Not yet put into the double/triple ratios or the `_Alu` scripts.
+Rev 1 (drawing body, modelled 5.0 g shaft mount, thick 1/2 in strap) gave 146.40 g / 192.76 g. Not yet put into the double/triple ratios or the `_Alu` scripts.
 
 ## Aluminum arm 1, hypothetical (2026-11-30) [SIM]
-~~Masses below~~ Superseded 2026-12-02 by the drawing model above: the real body is the truss in `arm_1.pdf` (82.3 g), not the printed STL shape (138.9 g). The 11-30 table is kept for the script history.
+~~Masses below~~ Superseded 2026-12-02 by the drawing model above: the real body is the truss in `arm_1.pdf` / `arm_1.stp` (82.5 g), not the printed STL shape (138.9 g). The 11-30 table is kept for the script history.
 
 `arm_1_3dp` machined from 6061-T6511 (2.70 g/cm³) in the STL's shape (51 445 mm³, solid); everything else on arm 1 and arm 2 unchanged. Swapped into the 2026-11-20 arm 1 above ([session](sessions/2026/11/2026-11-30_1806_Barney_aluminum-arm-1.md), `DoubleSwingUp_Alu/tools/alu_values.py`).
 
