@@ -46,6 +46,7 @@ Every page in PUC, one line each. Add new pages here.
 - [decisions/0002_tx1-power-from-5v.md](decisions/0002_tx1-power-from-5v.md): TX1 powered from Mega 5 V instead of 3.3 V (2026-10-27)
 - [decisions/0003_keep-fitted-model-ratios.md](decisions/0003_keep-fitted-model-ratios.md): keep fitted ratios, not the CAD arm estimate (2026-10-27)
 - [decisions/0004_work-in-copies.md](decisions/0004_work-in-copies.md): never edit original source files; work in copies (2026-10-07)
+- [decisions/0005_rig-policies-under-18-m-s2.md](decisions/0005_rig-policies-under-18-m-s2.md): policies for the rig must keep the commanded cart acceleration at or under 18 m/s^2 (2026-12-02)
 
 ## Other
 - [templates/](templates/): session, debug, decision, subsystem templates
