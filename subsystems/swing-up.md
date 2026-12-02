@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-12
+updated: 2026-12-02
 updated_by: Ryan (Claude, V2 arms fit session)
 ---
 # Swing-up
@@ -21,6 +21,7 @@ updated_by: Ryan (Claude, V2 arms fit session)
 - **2026-11-04 first rig run of V2 (`same_4.0s`): 0 of 5 caught; cause is radio timing noise, not the model.** Fix `PythonMaster2_swingup_V2b.py` (radio-aware swing observer), commit fd49fd7: twin with the rig's radio 14/40 attempts caught vs 4/54 for V2 [SIM]. Untested on the rig. [debug/2026-11-04_v2-swingup-radio-timing.md](../debug/2026-11-04_v2-swingup-radio-timing.md)
 - **2026-11-12: `PythonMaster2_swingup_V2b_D.py`** = V2b with the cart commands sent every 5 ms without waiting for the Mega reply (method D, smoothest on the cart-jolt bench). ChatGPT-Pendulum-Project `claude/project-thread-wk3tn6` `DoubleSwingUp_V2D/` (4ae6037), Pi folder `~/Desktop/DoubleSwingUpV2D`. Same catch rate as V2b on the twin with paired radio noise [SIM]; untested on the rig. [debug/2026-11-05_cart-jolt-red-led.md](../debug/2026-11-05_cart-jolt-red-led.md)
 - Triple (no rig): the same method with n = 3 needs a 4.0 s plan to stay inside the rig's limits [SIM][HYP]. [Math/Triple](../Math/Triple/README.md)
+- Triple on the new arms (2026-12-02): Pi script `TripleRig_A18/PythonMaster3_swingup_A18.py`, 4.5 s plan at the double limits (0.25 m, 0.75 m/s, 8 m/s^2). Catches with an ideal radio; 0 catches in ~45 runs with the 2026-11-04 rig radio model (aborts ~3.7 s, cart saturating) [SIM]. [session](../sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md)
 
 Plans sent (branch `claude/project-thread-orcdoj` of `TheBarnyard/ChatGPT-Pendulum-Project`, folder `DoubleSwingUp_NewArm/`):
 | File | Notes |
