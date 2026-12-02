@@ -36,3 +36,8 @@ Subtotal without collars 68.4 g; with the computed collars 86.7 g (set screws ex
 
 ## Open questions and next steps
 - MT6701 board, XIAO and M2 screws: weigh if a 0.01 g scale is available.
+
+## Follow-up (2026-12-02 12:57 local): Barney's compiled arm 1 table
+- Barney's sheet (columns: Vector's weighing, website, Google AI, Claude, PLA, ABS) adds: 6061-T6511 arm body ~92 g; printed parts new versions PLA/ABS: shaft mount 5.0/4.2 g, sensor mount 3.6/3.0 g, ESP32 mount 2.9/2.4 g, battery mount 8.0/6.7 g (Vector's 7.1 / 5.2 / 4.8-with-ESP g may be the old bulky versions). Google AI figures were close to Claude's (collar ~8.5, MT6701 ~2.1).
+- Arm 1 total (aluminum body + purchased parts 86.8 g, set screws excluded): about 198 g with PLA mounts, 195 g with ABS [?, mostly listed/computed].
+- If the 4.8 g "ESP32 mount with ESP" was the same mount as the 2.9 g PLA one, the bare XIAO is ~1.9 g, not the listed 4 g (would drop the total ~2 g) [HYP].
