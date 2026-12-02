@@ -44,6 +44,7 @@ A cart on a rail is driven by a stepper motor through an Arduino Mega 2560. One 
 
 - Team code and run logs: `etwan007/ENGT480` (`main`, experiment branches, `logs` branch). See [subsystems/repos-and-pi-workflow.md](subsystems/repos-and-pi-workflow.md).
 - Barney's Claude work branches: `TheBarnyard/ChatGPT-Pendulum-Project`.
+- Auto-pushed rig logs (2026-12-02): `PendulumExcite3.py` pushes each triple excitation run to `TheBarnyard/ChatGPT-Pendulum-Project` branch `rig-logs`, folder `excite_triple/<run>/` (public; readable by any AI). See [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md).
 - Some scripts exist only on the Pi in the legacy `~/Desktop/GitHub Repository/ENGT481` checkout. See [open-questions.md](open-questions.md).
 - Presenting: the [Pendulum Showcase](https://claude.ai/artifact/1M9sJuMi9zMhFWJBAFdou3) artifact (2026-11-26) holds every video, MuJoCo render, interactive sim and math chapter, grouped by arm count; one link for laptop and phone. Source in project files `Showcase/`. See [session](sessions/2026/11/2026-11-26_1452_Barney_showcase-library.md).
 

@@ -9,7 +9,7 @@ updated_by: Barney (Claude, PUC setup session)
 | --- | --- | --- |
 | `etwan007/ENGT480` | Team code and run logs (main repo) | Public; Barney cannot push |
 | `ENGT481` | Older code; legacy checkout on the Pi | |
-| `TheBarnyard/ChatGPT-Pendulum-Project` | Barney's AI work branches (`claude/project-thread-*`) | Barney |
+| `TheBarnyard/ChatGPT-Pendulum-Project` | Barney's AI work branches (`claude/project-thread-*`); branch `rig-logs` = run logs pushed from the Pi by `PendulumExcite3.py` (2026-12-02, folder `excite_triple/`) | Barney |
 | `TheBarnyard/Project-Unified-Codex` | This codex (PUC) | Team |
 
 ## ENGT480 branches (since 2026-10-21)
