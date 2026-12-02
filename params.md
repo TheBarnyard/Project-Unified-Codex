@@ -131,6 +131,25 @@ Rev 2 (same day): 6061 body from the CAD `arm_1.stp` (30 553 mm³, 82.5 g at 2.7
 
 Rev 1 (drawing body, modelled 5.0 g shaft mount, thick 1/2 in strap) gave 146.40 g / 192.76 g. Not yet put into the double/triple ratios or the `_Alu` scripts.
 
+## Three-arm model: printed arms 2 and 3 + aluminum arm 1 (2026-12-02) [SIM]
+Arms 2 and 3 are ABS prints (20 % infill, 4 walls, Barney 2026-12-02) with arm 1's full hub kit; arm 3 has no shaft, collars or magnet. Printed body mass from a slicer-style layer model calibrated x 1.094 to the weighed 34.5 g printed arm 1. Assumes 10 brass M3 heat-set inserts per printed arm [?] and 34 mm arm spacing (flush with the shaft end). Files: Claude project folder `ThreeArmModel/`; [viewer](https://claude.ai/artifact/KpJcjK1SyNkYSGbnZW2zoo); [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md).
+
+| Arm | Body | Arm alone | CoM from own pivot | I about CoM (swing) | I about pivot |
+|---|---|---|---|---|---|
+| 1 | 6061, 82.49 g (CAD) | 144.61 g | 134.72 mm | 7.192e-4 kg m² | 3.344e-3 kg m² |
+| 2 | ABS print, 34.84 g [?] | 100.47 g | 188.86 mm | 5.830e-4 | 4.166e-3 |
+| 3 | ABS print, 40.74 g [?] | 113.67 g | 230.10 mm | 9.521e-4 | 6.971e-3 |
+
+Joint-N shaft assembly (shaft 50 mm, 2 collars + set screws, magnet, 2 bearing inner rings) 46.37 g, in the hubs of arms 1 and 2; it turns with the next arm. Triple links (`out/triple/links.json`, `triple_pendulum.xml`):
+
+| Link | Contents | Mass | CoM from its pivot | I about CoM | I about pivot |
+|---|---|---|---|---|---|
+| 1 | arm 1 | 144.61 g | 134.72 mm | 7.192e-4 kg m² | 3.344e-3 kg m² |
+| 2 | arm 2 + joint-2 shaft assembly | 146.83 g | 129.22 mm | 1.716e-3 | 4.168e-3 |
+| 3 | arm 3 + joint-3 shaft assembly | 160.04 g | 163.43 mm | 2.697e-3 | 6.972e-3 |
+
+Total 451.5 g. Conflicts with Barney's 2026-11-20 estimates above for arms 2 and 3, see [open questions](open-questions.md) #29.
+
 ## Aluminum arm 1, hypothetical (2026-11-30) [SIM]
 ~~Masses below~~ Superseded 2026-12-02 by the drawing model above: the real body is the truss in `arm_1.pdf` / `arm_1.stp` (82.5 g), not the printed STL shape (138.9 g). The 11-30 table is kept for the script history.
 
