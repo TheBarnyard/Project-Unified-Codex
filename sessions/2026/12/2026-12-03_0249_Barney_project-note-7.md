@@ -27,3 +27,6 @@ Project Notes 7 as a downloadable PDF covering everything since PN06 (which ende
 
 ## Open questions and next steps
 - None from this session.
+
+## Update 04:35 UTC
+- Barney asked for at most 3 pages. Added `PN07/PN07_Ryan_Barney_short.docx` + `.pdf` (3 pages incl. sources, 2 tables: arm values, model error; build `build/body_short.py` -> `build_short.py`). The 6-page version is kept.
