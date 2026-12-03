@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-12
-updated_by: Ryan (Claude, cart-jolt session)
+updated: 2026-12-03
+updated_by: Ryan (Claude, triple rig logs analysis)
 ---
 # Key parameters
 
@@ -19,6 +19,21 @@ Constants and settings people keep needing. Each value has a source. Conflicting
 | Max. Pos. Error | 1000 pulse (lockout + red LED above it) | CFG344 read |
 | Ultra-quiet Speed | 4 rpm | CFG344 read |
 | LPR (encoder) | 1000 | CFG344 read |
+
+## Cart drive limits measured from the triple excite runs (2026-12-03) [HW]
+From 1,036 hard pulses (3+ m/s² for 30+ ms) in the 2026-12-02/03 rig logs, triple arms on; following ratio = actual / commanded speed change, fail under 0.85. Details: [debug](debug/2026-12-03_cart-falls-behind-at-speed.md), [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md).
+
+| Measure | Value |
+|---|---|
+| Pulses that failed, by commanded acceleration | 4-6 % at 3-9 m/s², 60 % at 9-11 (n 15), 100 % above 11 (n 1) |
+| Pulses of 7+ m/s² that failed, by peak speed | 0 % under 0.3 m/s, 3 % at 0.3-0.5, 29 % at 0.5-0.65, 100 % at 0.65+ (n 7) |
+| Failed, by drive force needed | 12 % at 8-11 N, 52 % at 11-14 N, 75 % over 14 N |
+| Force needed | (cart 0.91 + rotor 0.19 + arms 0.45 kg) x acceleration + the arms' reaction |
+| Lost distance | never made up; runs ending on a limit switch lost 0.3-0.5 m vs the step count |
+| Motor envelope used for plans and RL (`RL_Triple_Rig`) | abs(a) <= 8 (1 - (v/1.0)²) m/s², at least 2 m/s², per 10 ms step; plans use 85 % of it [SIM] design choice |
+| Rig-sim drive model (`RL_Triple_Rig` rig mode) | force cap F0 (1 - (v/V0)²), F0 20-26 N, V0 0.85-1.05 m/s, slips when 0.04-0.07 m/s behind [SIM], set from the pulses above |
+
+Conflict with November (same motor, double arms or bare cart): followed to about 12 m/s², stalled at 16-18 m/s² (2026-11-11); bare cart clean to 20-26 m/s² at 0.78 m/s, 25-30 N (2026-11-12). See [open questions](open-questions.md) #32.
 
 ## Communication
 | Parameter | Value | Source |
@@ -149,6 +164,22 @@ Joint-N shaft assembly (shaft 50 mm, 2 collars + set screws, magnet, 2 bearing i
 | 3 | arm 3 + joint-3 shaft assembly | 160.04 g | 163.43 mm | 2.697e-3 | 6.972e-3 |
 
 Total 451.5 g. Conflicts with Barney's 2026-11-20 estimates above for arms 2 and 3, see [open questions](open-questions.md) #29.
+
+## Three-arm model fitted to the rig logs (2026-12-03) [HW]
+Output-error fit to the 8 triple excitation runs of 2026-12-02/03 (41 min; 700 one-second windows fitted, 951 held out), receiver slots 1, 2, 3. Ratio form, everything per J1 = 0.0156 kg m² (arm 1 about its pivot), hanging-frame absolute angles. File: ChatGPT-Pendulum-Project branch `claude/project-thread-7c7u79` `RigAnalysis_1203/results/oe_fit.json` (commit 2d1255f); used as `model/params.json` 'triple' and `model/triple_pendulum.xml` in `RL_Triple_Rig`. [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md)
+
+| Parameter | Fitted | CAD three-arm model above |
+|---|---|---|
+| Pg1 / Pg2 / Pg3 (gravity first moments / J1) | 5.175 / 3.680 / 1.531 | 5.177 / 3.776 / 1.675 |
+| H22 / H33 | 0.880 / 0.407 | 0.907 / 0.446 |
+| H12 / H13 / H23 (derived) | 0.736 / 0.306 / 0.383 | 0.755 / 0.335 / 0.419 |
+| Joint viscous damping b1 / b2 / b3 | 0.083 / 0.003 / 0.018 1/s | 0.010 / 0.008 / 0.008 1/s |
+| Joint dry friction c1 / c2 / c3 | 0.153 / 0.007 / 0 rad/s² (c1 = 0.0024 N m) | 0 |
+| Cart travel / step count | 0.982 | 1 |
+| Cart lag (first order) | 4.6 ms | - |
+| Angle offsets in the gravity term | 0.04 / 0.04 / 0.08 deg | 0 |
+
+Median prediction error 0.5 s ahead on the 951 held-out windows, arms 1/2/3: swings under 90 deg CAD 0.59/0.56/0.69 deg, fitted 0.23/0.28/0.44 deg; swings of 90 deg or more CAD 1.33/1.37/1.51, fitted 0.49/0.65/1.16. ~~The 2026-12-02 ModelCheck_A18 errors (6/9/9 deg)~~ Superseded 2026-12-03 by [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): those were the receiver slot swap ([gotchas](gotchas.md)), not the model.
 
 ## Aluminum arm 1, hypothetical (2026-11-30) [SIM]
 ~~Masses below~~ Superseded 2026-12-02 by the drawing model above: the real body is the truss in `arm_1.pdf` / `arm_1.stp` (82.5 g), not the printed STL shape (138.9 g). The 11-30 table is kept for the script history.

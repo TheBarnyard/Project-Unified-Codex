@@ -1,6 +1,6 @@
 ---
-updated: 2026-11-30
-updated_by: Ryan (Claude, fine timing session)
+updated: 2026-12-03
+updated_by: Ryan (Claude, triple rig logs analysis)
 ---
 # Project brief
 
@@ -37,7 +37,9 @@ A cart on a rail is driven by a stepper motor through an Arduino Mega 2560. One 
 - **Aluminum arm 1 model (2026-12-02, rev 2) [SIM]:** full MuJoCo model from the CAD `arm_1.stp` + every part (PLA prints, v2 shaft mount): arm 1 link 144.6 g (CoM 134.7 mm) + joint-2 shaft assembly 46.4 g; both 191.0 g, CoM 150.6 mm, hanging period 0.853 s. Lighter than the 11-30 what-if, so `_Alu` script values need updating. Weigh the body (82.5 g CAD vs ~92 g estimate). Files: Claude project `ArmAlu1Model/`. See [arms](subsystems/arms-and-model.md).
 - **Three-arm model (2026-12-02) [SIM]:** aluminum arm 1 + ABS-printed arms 2 (250 mm) and 3 (300 mm), each with the full hub kit (arm 3 without shaft/collars/magnet). Triple links 144.6 / 146.8 / 160.0 g, total 451.5 g; MuJoCo `triple_pendulum.xml` on the RL cart, Claude project `ThreeArmModel/`, [viewer](https://claude.ai/artifact/KpJcjK1SyNkYSGbnZW2zoo). Lighter than the 11-20 estimates; weigh the printed bodies ([open question 29](open-questions.md)).
 - **Triple RL a18 (2026-12-02) [SIM]:** four lanes (`python lanes4.py`, project files `RL_Triple_A18/`) on the new three-arm model, each balance then swing-up; a policy only passes if the commanded cart acceleration stays <= 18 m/s^2 ([decision 0005](decisions/0005_rig-policies-under-18-m-s2.md)). New 4.0 s plan: planned controller 10/10 at 8.7 m/s^2 max. Waiting on Barney's PC runs.
-- **Triple rig scripts on the new arms (2026-12-02) [SIM]:** `TripleRig_A18/` (ChatGPT-Pendulum-Project `claude/project-thread-7c7u79` b935f91): balance `PythonMaster3_triple_A18.py` (14/16 held on the fake rig with rig radio; countdown-start fix) and swing-up `PythonMaster3_swingup_A18.py` (4.5 s plan; catches with an ideal radio, 0 catches with the rig-fitted radio model). Not run on the rig yet. See [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md).
+- **Triple rig scripts on the new arms (2026-12-02) [SIM]:** `TripleRig_A18/` (ChatGPT-Pendulum-Project `claude/project-thread-7c7u79` b935f91): balance `PythonMaster3_triple_A18.py` (14/16 held on the fake rig with rig radio; countdown-start fix) and swing-up `PythonMaster3_swingup_A18.py` (4.5 s plan; catches with an ideal radio, 0 catches with the rig-fitted radio model). Not run on the rig yet. See [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md). 2026-12-03: slots fixed to 1, 2, 3 (commit fcb0ec5); the swing-up commands up to 10.5 m/s^2, more than the cart now follows.
+- **Triple rig logs analysed (2026-12-03) [HW]:** 8 excite runs (41 min, rig-logs). Receiver slots are 1, 2, 3 (scripts had 1, 3, 2; fixed fcb0ec5). Fitted three-arm model predicts 0.23/0.28/0.44 deg 0.5 s ahead (CAD 0.6/0.6/0.7). The cart falls behind above about 11 N or 0.65 m/s and never catches up, half the November force: pulley set screw or belt suspected [HYP], see [debug](debug/2026-12-03_cart-falls-behind-at-speed.md) and open question 32. [Report](https://claude.ai/artifact/Sc744WZPzJT4siRNkJWChP).
+- **Triple RL in rig mode (2026-12-03) [SIM]:** `RL_Triple_Rig/` (project files and ChatGPT-Pendulum-Project 2d1255f): 4 lanes in a simulator built from those logs (slipping drive, rig radio and timing, model observer); new 5.0 s plan inside the motor envelope caught 5 of 8 in the rig sim (old plans 0-2 of 8). See [arms-and-model](subsystems/arms-and-model.md).
 - **Math teaching pages:** [Math/](Math/README.md) for single, double (both checked against the team's scripts) and triple (assumed rig), 2026-10-29.
 
 ## Where things live

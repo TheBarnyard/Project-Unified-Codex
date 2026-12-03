@@ -110,3 +110,7 @@ Barney ran `reversal_method_test.py --method D` (bare cart, 3 reversals at ±0.7
   - Verdict printed at the end: same if the stall points differ by no more than max(2 x search error, 1.5 m/s²). Results `results/brake_<method>_*.json|csv`.
   - Tested only on the fake Mega with simulated stalls at 20 and 26 m/s²: found 18.98 ± 0.50 and 25.43 ± 0.38 [SIM].
 - Why it matters: the swing stalls on 2026-11-04 were at 16-18 m/s² reversals. If braking holds more, the swing-up limits can treat braking and speeding up differently [HYP until run].
+
+## 2026-12-03: triple excite runs, the cart now falls behind at about half the November force
+- Follow-up page: [debug/2026-12-03_cart-falls-behind-at-speed.md](2026-12-03_cart-falls-behind-at-speed.md). With the triple arms the cart keeps up to 8-9 m/s^2; above about 11 N of drive force, or 0.65+ m/s at 7+ m/s^2, it falls behind and never makes the distance up (1,036 pulses, 2026-12-02/03 rig logs) [HW]. In November it reached about 25-30 N and its stutters caught up. First suspect: a loosened pulley set screw or slack belt [HYP]; rig checks on that page.
+- Answers the 2026-11-13 brake question for these runs: slowing down fails like speeding up (60 % each way at 9-11 m/s^2) [HW].
