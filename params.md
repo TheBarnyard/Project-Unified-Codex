@@ -30,8 +30,10 @@ From 1,036 hard pulses (3+ m/s² for 30+ ms) in the 2026-12-02/03 rig logs, trip
 | Failed, by drive force needed | 12 % at 8-11 N, 52 % at 11-14 N, 75 % over 14 N |
 | Force needed | (cart 0.91 + rotor 0.19 + arms 0.45 kg) x acceleration + the arms' reaction |
 | Lost distance | never made up; runs ending on a limit switch lost 0.3-0.5 m vs the step count |
-| Motor envelope used for plans and RL (`RL_Triple_Rig`) | abs(a) <= 8 (1 - (v/1.0)²) m/s², at least 2 m/s², per 10 ms step; plans use 85 % of it [SIM] design choice |
-| Rig-sim drive model (`RL_Triple_Rig` rig mode) | force cap F0 (1 - (v/V0)²), F0 20-26 N, V0 0.85-1.05 m/s, slips when 0.04-0.07 m/s behind [SIM], set from the pulses above |
+| ~~Motor envelope used for plans and RL (`RL_Triple_Rig`)~~ | ~~abs(a) <= 8 (1 - (v/1.0)²) m/s², at least 2 m/s², per 10 ms step; plans use 85 % of it [SIM] design choice~~ Superseded 2026-12-04 by [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): Barney, "the max acceleration is 18 not 8" ([decision 0005](decisions/0005_rig-policies-under-18-m-s2.md)); still `--env-a 8 --env-vtop 1.0` for a cart that slips |
+| Rig limit in the RL training (`RL_Triple_Rig` rig18, 2026-12-04) | every 10 ms speed step clamped to abs(a) <= 17.5 m/s² (the 18 rule less 0.5 for /8 timer rounding), flat; pass test still commanded <= 18 m/s² |
+| ~~Rig-sim drive model (`RL_Triple_Rig` rig mode)~~ | ~~force cap F0 (1 - (v/V0)²), F0 20-26 N, V0 0.85-1.05 m/s, slips when 0.04-0.07 m/s behind [SIM], set from the pulses above~~ Superseded 2026-12-04 by [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): now `--rig-drive weak`; the default is `healthy` below |
+| Rig-sim drive model, rig18 (2026-12-04) | `healthy` (default) = the November cart: F0 40-48 N, V0 1.5-1.8 m/s (29-38 N at 0.8 m/s); robust lane 34-48 N, 1.35-1.8 m/s; `weak` = F0 20-26 N, V0 0.85-1.05 m/s (the 12-03 pulses). Moving mass 1.61 kg, so 18 m/s² needs about 29 N plus the arms' reaction [SIM] |
 
 Conflict with November (same motor, double arms or bare cart): followed to about 12 m/s², stalled at 16-18 m/s² (2026-11-11); bare cart clean to 20-26 m/s² at 0.78 m/s, 25-30 N (2026-11-12). See [open questions](open-questions.md) #32.
 

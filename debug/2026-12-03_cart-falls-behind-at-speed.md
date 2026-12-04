@@ -44,7 +44,7 @@ The UIM5756PM corrects its own missed steps (UIM344 manual: "missing step self-c
 4. UIM344 settings (CFG344): working current vs the motor rating, missing-step / Max. Pos. Error behaviour.
 5. LED during a hard pulse: red when the cart falls behind?
 6. Tape measure at the end of a run: real cart position vs the step count = distance lost.
-After a fix: rerun an excite and `pulse_follow.py`; the 9-11 m/s^2 fail rate should drop. Until then plans and policies stay inside abs(a) <= 8 (1 - (v/1.0)^2) m/s^2, at least 2 (the `RL_Triple_Rig` motor envelope), see [params](../params.md).
+After a fix: rerun an excite and `pulse_follow.py`; the 9-11 m/s^2 fail rate should drop. Until then plans and policies stay inside abs(a) <= 8 (1 - (v/1.0)^2) m/s^2, at least 2 (the `RL_Triple_Rig` motor envelope), see [params](../params.md). 2026-12-04: Barney set the limit at 18 m/s^2 for training ([decision 0005](../decisions/0005_rig-policies-under-18-m-s2.md)); the rig18 lanes assume the November drive, so these checks come before running any of their policies (18 m/s^2 needs about 29 N with the triple).
 
 ## Files
 - ChatGPT-Pendulum-Project branch `claude/project-thread-7c7u79`, `RigAnalysis_1203/` (commit 2d1255f): `pulse_follow.py`, `drag.py`, `drag_scan.py`, `cart_smoother.py`, `plot_events.py`, `results/pulse_follow.json`, `results/drag_events.png`.
