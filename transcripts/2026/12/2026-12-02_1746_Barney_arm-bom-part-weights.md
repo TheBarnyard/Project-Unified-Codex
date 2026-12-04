@@ -28,3 +28,7 @@ Session file: [sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md](
 
 **Barney:** Update me on what you're doing and if I should be waiting on something.
 **Claude:** No need to wait; keep rig18 running. In the cloud, found why rig-mode RL is slow (estimator noise times the policies' high gains, and calibration offsets); a balance LQR with the averaged cart position copes. Built copy lanes as a backup (`python lanes4.py --imitate`, commit 1119ed7): balance copies 18-19 of 24, swing-up copies 30-34 of 40 new starts [SIM].
+
+**Barney:** Code to give you the logs while it's still running. (Then uploads the rig18 report and policies.)
+**Claude:** Report + policies command (safe while training). rig18 failed: no balance lane passed in 2M steps (best hold 1.9 s), 0/24 on new starts in the cloud, swing-ups 0 % upright. Stop it and run the copy lanes (`python lanes4.py --imitate`).
+

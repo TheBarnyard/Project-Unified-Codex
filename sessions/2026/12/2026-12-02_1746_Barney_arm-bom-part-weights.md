@@ -174,4 +174,11 @@ Barney (01:07) asked what Claude was doing and whether to wait: no, keep `rig18`
 - **Swing-up catch fix:** plan_expert's TV-LQR (cart weight 0.25 m) let the cart drift 0.1-0.25 m off the plan's path during the catch (4-5 s; the plan itself is within 40 mm of centre there) and into the 0.36 m stop. Cart weight 0.10 m (`imitate_rig.py --plan-cart-m`, default 0.10): controller 34/40 new starts vs 26/40; median largest excursion while up 0.17-0.20 m vs 0.25-0.31 m. The first copies (0.25 m) passed 7 and 10 of 16 new starts.
 - **Package:** ChatGPT-Pendulum-Project `claude/project-thread-7c7u79` commit 1119ed7: `RL_Triple_Rig/engt481_rl_triple_rig.zip` sha256 05becb4c...6cdc (adds `imitate_rig.py`, `lanes4.py --imitate`, `train.py --x-lp-obs`; env defaults unchanged, so resumed rig18 runs are unaffected), `rig18i_cloud_policies.zip` sha256 88dcae72...166e (the 4 cloud copies). Same files in project files `RL_Triple_Rig/` plus `rig18i_env_swingup_copy.mp4` (new start, held 8.0 s). New section in the Claude Doc https://claude.ai/artifact/Sc744WZPzJT4siRNkJWChP.
 - **Pi:** no runner for the copy policies yet (needs RigObserver s=5, step-count x, `_obs()`, `timer_speed()`, `envelope_clamp()`, the x_lp input). The LQR+x_lp gain can go straight into a Pi balance script [SIM]; offered to Barney.
-- Barney's desktop `rig18` run: report not received yet.
+- Barney's desktop `rig18` run: report received 06:06 local, see the next follow-up.
+
+## Follow-up (2026-12-04 06:06 local): rig18 desktop report: RL failed, switch to the copy lanes
+Barney uploaded `rig18_report_20261204-0605.zip` and `rig18_policies.zip` (taken while still running; RTX 4060, layout cuda,64,8,4096, 250-310 steps/s per lane).
+- Balance [SIM]: no lane passed in 2M steps (97-105 min each). Best eval holds: accel 1.9 s (1.4M steps), gentle 0.7 s, env and robust 0.5 s; commands at the 17.5 m/s^2 clamp with 20-70 reversals/s (env/robust worst). Cloud test of the 4 `best.zip` on 24 new starts (strict test, seeds 20000+): 0/24 each (accel: 22 fell, 2 rail).
+- Swing-up [SIM]: 3.7-3.9M of 60M steps (about 3.3 h): 0 % upright in evals (accel briefly 10 % at 3.6M), every training episode ends 'off-plan'; they start from the failed balances.
+- Matches the 2026-12-04 cloud diagnosis ([debug](../../../debug/2026-12-04_rig-mode-rl-slow.md)): rig-mode RL with RigObserver s=20 and calibration error does not learn balance. Told Barney to stop rig18 and run `python lanes4.py --imitate` (commit 1119ed7), then upload `report.py --prefix rig18i`.
+
