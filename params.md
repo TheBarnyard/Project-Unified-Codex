@@ -1,6 +1,6 @@
 ---
-updated: 2026-12-03
-updated_by: Ryan (Claude, triple rig logs analysis)
+updated: 2026-12-04
+updated_by: Ryan (Claude, rig-mode RL and copy lanes)
 ---
 # Key parameters
 
@@ -182,6 +182,17 @@ Output-error fit to the 8 triple excitation runs of 2026-12-02/03 (41 min; 700 o
 | Angle offsets in the gravity term | 0.04 / 0.04 / 0.08 deg | 0 |
 
 Median prediction error 0.5 s ahead on the 951 held-out windows, arms 1/2/3: swings under 90 deg CAD 0.59/0.56/0.69 deg, fitted 0.23/0.28/0.44 deg; swings of 90 deg or more CAD 1.33/1.37/1.51, fitted 0.49/0.65/1.16. ~~The 2026-12-02 ModelCheck_A18 errors (6/9/9 deg)~~ Superseded 2026-12-03 by [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): those were the receiver slot swap ([gotchas](gotchas.md)), not the model.
+
+## Triple rig-mode controllers and estimator (2026-12-04) [SIM]
+From the cloud tests in [debug/2026-12-04_rig-mode-rl-slow.md](debug/2026-12-04_rig-mode-rl-slow.md) (Ryan/Claude); code ChatGPT-Pendulum-Project `claude/project-thread-7c7u79` `RL_Triple_Rig/`, commit 1119ed7.
+
+| Parameter | Value | Source |
+|---|---|---|
+| Balance LQR with averaged cart position (LQI-style) | state [th1 w1 th2 w2 th3 w3 x v x_lp], acc = -K z, joint angles as in `plan_expert.state()`; x_lp' = (x - x_lp) / 4 s with x = step count; Bryson 0.05 m on x_lp, command weight 2 m/s^2. K = [-288.28, -10.24, 821.31, 43.20, -655.61, -77.61, -13.77, -17.35, -15.31] | `imitate_rig.lqr_with_xlp`, rig-fitted model |
+| Its result in the rig sim | 19 of 24 strict with +-0.25 deg calibration error (12 of 24 without x_lp); command weight 1: 15 of 24 | session 2026-12-04 |
+| `RigObserver` smoothing s | env default 20 (keep: rig18 configs rely on it); copy lanes 5 (`--rig-obs-s 5`). Arm-3 rate noise about 0.07 rad/s at 20, 0.011-0.04 rad/s at 5 | session 2026-12-04 |
+| Swing-up TV-LQR cart weight in the rig sim | 0.10 m (Bryson; `imitate_rig.py --plan-cart-m`); `plan_expert.py` uses 0.25 m, which lets the cart drift 0.1-0.25 m at the catch. 34 vs 26 of 40 new starts | session 2026-12-04 |
+| Copy-lane extra input | x_lp / 0.36 as the last observation (`--x-lp-obs 4`); every step x_lp += (x_steps - x_lp) min(1, dt / 4); env lane 25 inputs, accel 26 | `RL_Triple_Rig/README.md` |
 
 ## Aluminum arm 1, hypothetical (2026-11-30) [SIM]
 ~~Masses below~~ Superseded 2026-12-02 by the drawing model above: the real body is the truss in `arm_1.pdf` / `arm_1.stp` (82.5 g), not the printed STL shape (138.9 g). The 11-30 table is kept for the script history.
