@@ -35,7 +35,7 @@ For the Pi LQR scripts: add the x_lp state and calibrate each joint well under 0
 
 ## Next
 - ~~Barney's desktop rig18 report: does plain rig-mode RL pass with the desktop layout (cuda,64,8,4096)?~~ Answered 2026-12-04 by [session](../sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): no. 2M balance steps per lane, best hold 1.9 s (accel), 0/24 on new starts for all 4 lanes; swing-ups 0 % upright at 3.7-3.9M steps.
-- Desktop run of the copy lanes (`python lanes4.py --imitate`).
+- ~~Desktop run of the copy lanes (`python lanes4.py --imitate`).~~ Done 2026-12-04: balance 16/20, swing-up 19/20 final checks for env and accel (about 17 min on CPU).
 - A Pi runner for the copy policies, or a Pi balance LQR with x_lp, then a rig test [HW], after the drive slip fix ([debug](2026-12-03_cart-falls-behind-at-speed.md)).
 - Measure the joint calibration (open question 33).
 

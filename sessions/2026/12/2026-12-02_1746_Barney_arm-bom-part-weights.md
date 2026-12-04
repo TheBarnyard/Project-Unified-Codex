@@ -182,3 +182,9 @@ Barney uploaded `rig18_report_20261204-0605.zip` and `rig18_policies.zip` (taken
 - Swing-up [SIM]: 3.7-3.9M of 60M steps (about 3.3 h): 0 % upright in evals (accel briefly 10 % at 3.6M), every training episode ends 'off-plan'; they start from the failed balances.
 - Matches the 2026-12-04 cloud diagnosis ([debug](../../../debug/2026-12-04_rig-mode-rl-slow.md)): rig-mode RL with RigObserver s=20 and calibration error does not learn balance. Told Barney to stop rig18 and run `python lanes4.py --imitate` (commit 1119ed7), then upload `report.py --prefix rig18i`.
 
+## Follow-up (2026-12-04 08:29 local): copy lanes on the desktop
+Barney uploaded `rig18i_report_20261204-0828.zip` (`python lanes4.py --imitate`, commit 1119ed7, CPU on the desktop, about 17 min for both lanes) [SIM]:
+- Balance copies: env 16/20 and accel 16/20 final-check episodes pass the strict test (same as the cloud run and the LQR teacher); 50k and 91k copied steps.
+- Swing-up copies: env 19/20 and accel 19/20 (cloud 18/20 and 16/20); peak commanded accel 16.7-17.6 m/s^2, slip <= 9 mm; teacher 9/12 on the eval starts. The final check flatters a little (best.zip picked on 12 of those 20 starts).
+- Next offered: a Pi runner for these policies (balance first; needs RigObserver s=5, step-count x, x_lp input), after the cart drive check (it must follow about 18 m/s^2, [debug](../../../debug/2026-12-03_cart-falls-behind-at-speed.md)). Asked for `runs/rig18i_policies.zip`.
+

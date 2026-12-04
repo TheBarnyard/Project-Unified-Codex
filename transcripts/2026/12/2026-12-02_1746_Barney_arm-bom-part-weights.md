@@ -32,3 +32,6 @@ Session file: [sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md](
 **Barney:** Code to give you the logs while it's still running. (Then uploads the rig18 report and policies.)
 **Claude:** Report + policies command (safe while training). rig18 failed: no balance lane passed in 2M steps (best hold 1.9 s), 0/24 on new starts in the cloud, swing-ups 0 % upright. Stop it and run the copy lanes (`python lanes4.py --imitate`).
 
+**Barney:** (uploads the rig18i report)
+**Claude:** The copy lanes worked on the desktop in about 17 min: balance 16/20, swing-up 19/20 for both lanes [SIM]. Next would be a Pi script for them, after the cart drive check; asked for the policies zip.
+
