@@ -36,3 +36,15 @@ nothing runs on the rig.
   [session](../sessions/2026/12/2026-12-05_1536_Barney_automated-train-loop.md). Loop helper scripts (job files, copied into
   the work copy): `loop_teacher_search.py` (teacher variants on search + holdout starts, `--mode diag` rig parts off),
   `loop_eval_policy.py` (policies on 192 new starts, seeds 60000+).
+- 2026-12-05 17:31 local: **paused by Barney** after 14 rounds (train-queue control.json `{"paused": true}`). Best result
+  **L014** [SIM]: `python lanes4_loop.py --imitate --prefix L014 --x-lp-obs 2 --lqr-accel-cost 1.5 --plan-cart-m 0.05
+  --teacher-clip 12 --env-a 12 --plan-file t20_h_e30` (job files of train-queue `jobs/0014_plan_copy`; `loop_plan.py`
+  swaps in `loop_plans/t20_h_e30.json`, a 0.20 m / 0.30 m/s-catch plan for the healthy drive). New starts: swing-up
+  93.8 % (L007 89.1 %, rig18i ~75 %), balance 86.5 %. Weak 12-03 drive: L014 swing-up 11.7 %, L007 ~60 %, so the
+  choice depends on whether the cart drive slip is fixed ([open question 32](../open-questions.md)).
+  - Levers that worked: 12 m/s^2 clamp in the env (`--env-a 12`), swing-up plan with less track and healthy-drive
+    limits + TV-LQR cart weight 0.05 m. Dead ends: ensembles of copies, weak-drive teachers (cap ~64 %), kf
+    estimator, observer s 8 copies, longer DAgger.
+  - Balance limit is the start spread: 12 m/s^2 catches ~97 % within +-1.15 deg per joint, 84 % at the test's
+    +-1.72 deg (ideal sensing 98 %). Once up, 97.6 % hold 10 s.
+  - Restart: set `paused` false and queue job `0015_*`.
