@@ -38,3 +38,11 @@ with pause features and a safety stop that protects the PC and network. Cost: no
 ## Open questions and next steps
 - Barney: token + setup on the PC, then start the runner. First Windows run not yet seen.
 - After 0002_baseline: start improving the copy lanes / training round by round.
+
+## Loop rounds (autonomous, Barney away)
+- 12:00 local: runner 2026-12-05.3 working on Barney's PC after a fix (repo check URL had a trailing `/`; GitHub 404). Smoke test OK: CUDA RTX 4060, 726 st/s at cuda,64,8,4096 [SIM].
+- Round 2 `0002_baseline` (10 min): rig18i copy lanes reproduced exactly as `L002`: balance 16/20, swing-up 19/20 final checks, env and accel [SIM].
+- Round 3 `0003_teacher_search` (6 min, 10 workers): teacher variants in rig mode, strict test, search seeds 40000+ then holdout seeds 60000+ [SIM].
+  - Balance: best `--x-lp-obs 3 --lqr-accel-cost 1.5` 160/192 holdout (83.3 %) vs current teacher 149/192 (77.6 %). 26 of 192 holdout starts fail in every variant tried: linear re-tuning is near its ceiling. All failures are falls with the command at the 17.5 clamp.
+  - Swing-up: `--plan-cart-m 0.07` 96/128 vs 92/128 (noise level).
+- Round 4 `0004_diag_copy` queued: copy lanes `L004` with those teachers, rig parts switched off one at a time + 25 m/s^2 clamp, and L002/L004 copies on the same 192/128 starts.

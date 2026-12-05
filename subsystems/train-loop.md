@@ -32,3 +32,7 @@ nothing runs on the rig.
 - 2026-12-05: tested offline on Linux against a mock GitHub (finish, progress push, time cap, emergency halt,
   PAUSE, Ctrl+C all work) [SIM]. Not yet run on Windows. Queued: `0001_smoke`, `0002_baseline` (rig18i copy
   lanes as `L002`, cap 2 h).
+- 2026-12-05 12:00 local: runs on Barney's PC (runner 2026-12-05.3). Rounds are logged in the
+  [session](../sessions/2026/12/2026-12-05_1536_Barney_automated-train-loop.md). Loop helper scripts (job files, copied into
+  the work copy): `loop_teacher_search.py` (teacher variants on search + holdout starts, `--mode diag` rig parts off),
+  `loop_eval_policy.py` (policies on 192 new starts, seeds 60000+).
