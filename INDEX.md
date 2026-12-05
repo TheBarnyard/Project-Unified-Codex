@@ -19,6 +19,7 @@ Every page in PUC, one line each. Add new pages here.
 - [subsystems/swing-up.md](subsystems/swing-up.md): single and double swing-up
 - [subsystems/arms-and-model.md](subsystems/arms-and-model.md): arms, model ratios, system ID, digital twin, MuJoCo
 - [subsystems/repos-and-pi-workflow.md](subsystems/repos-and-pi-workflow.md): repos, branches, Pi checkouts, logs branch, run logs
+- [subsystems/train-loop.md](subsystems/train-loop.md): automated RL train loop: PC runner, train-queue / train-results branches, watchdog and HALT (2026-12-05)
 
 ## Hardware
 - [Hardware/Datasheets/README.md](Hardware/Datasheets/README.md): datasheets, pinouts and manuals for every rig part (MT6701, XIAO ESP32-C3, ESP32-WROOM-32, Mega 2560, Pi 4B, UIM5756PM motor)
