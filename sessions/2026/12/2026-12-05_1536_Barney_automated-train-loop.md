@@ -46,3 +46,7 @@ with pause features and a safety stop that protects the PC and network. Cost: no
   - Balance: best `--x-lp-obs 3 --lqr-accel-cost 1.5` 160/192 holdout (83.3 %) vs current teacher 149/192 (77.6 %). 26 of 192 holdout starts fail in every variant tried: linear re-tuning is near its ceiling. All failures are falls with the command at the 17.5 clamp.
   - Swing-up: `--plan-cart-m 0.07` 96/128 vs 92/128 (noise level).
 - Round 4 `0004_diag_copy` queued: copy lanes `L004` with those teachers, rig parts switched off one at a time + 25 m/s^2 clamp, and L002/L004 copies on the same 192/128 starts.
+- Round 4 `0004_diag_copy` (18 min) [SIM]:
+  - Copies on the same new starts (balance 192, swing-up 128): balance L002 env/accel 83.9/84.4 %, L004 83.9/83.3 % (copies beat their teachers' 77.6/83.3 %); swing-up L002 75.0/76.6 %, **L004 82.0/79.7 %** (`--x-lp-obs 3 --lqr-accel-cost 1.5 --plan-cart-m 0.07`). L004 = current best copy lanes.
+  - Teacher diagnosis, one rig part off at a time (holdout): balance 83 % -> 94 % slip off, 87 % latency off, 90 % sensor off, 87 % model spread off, 99 % all off; a 25 m/s^2 clamp is worse (82 %; 96 % if slip is also off). Swing-up 75 % -> 95 % spread off, 93 % sensor off, 92 % slip off, 100 % all off. Drive slip is the main balance loss, model spread the main swing-up loss.
+- Round 5 `0005_slip_aware` queued: jerk-limited and speed-dependent clamps for the teachers, lower clamps, swing-up TV-LQR angle/rate weights.
