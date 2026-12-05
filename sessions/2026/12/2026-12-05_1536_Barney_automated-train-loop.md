@@ -1,7 +1,7 @@
 ---
 type: session
 date: 2026-12-05
-time: 16:36 (UTC)
+time: 15:36 (UTC)
 member: Barney
 ai: Claude (claude.ai project thread "Automate the RL training loop")
 topics: [arms-and-model, train-loop]

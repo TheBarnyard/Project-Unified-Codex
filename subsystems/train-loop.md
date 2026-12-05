@@ -4,7 +4,7 @@ updated_by: Ryan (Claude, train loop thread)
 ---
 # Automated RL train loop
 
-Set up 2026-12-05 (Ryan + Claude, [session](../sessions/2026/12/2026-12-05_1636_Barney_automated-train-loop.md)).
+Set up 2026-12-05 (Ryan + Claude, [session](../sessions/2026/12/2026-12-05_1536_Barney_automated-train-loop.md)).
 Claude queues sim training jobs, Barney's desktop PC runs them, results come back on GitHub, Claude analyzes,
 changes the training and queues the next job, and picks its own check-in time (1 to 24 h). Sim training only;
 nothing runs on the rig.
