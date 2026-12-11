@@ -183,6 +183,8 @@ Output-error fit to the 8 triple excitation runs of 2026-12-02/03 (41 min; 700 o
 
 Median prediction error 0.5 s ahead on the 951 held-out windows, arms 1/2/3: swings under 90 deg CAD 0.59/0.56/0.69 deg, fitted 0.23/0.28/0.44 deg; swings of 90 deg or more CAD 1.33/1.37/1.51, fitted 0.49/0.65/1.16. ~~The 2026-12-02 ModelCheck_A18 errors (6/9/9 deg)~~ Superseded 2026-12-03 by [session](sessions/2026/12/2026-12-02_1746_Barney_arm-bom-part-weights.md): those were the receiver slot swap ([gotchas](gotchas.md)), not the model.
 
+Check on the 2026-12-09 swing-up logs (2026-12-11, Ryan/Claude, [session](sessions/2026/12/2026-12-09_1435_Barney_triple-rig-slot-guard.md)) [HW]: 38 unweighted runs, median 0.5 s error CAD 1.77/2.04/2.16 deg vs this fit 0.95/1.06/1.65; a refit (Pg 5.137/3.628/1.529, H22 0.864, H33 0.402, c1 0.181) was no better, so this fit still holds. 9 runs with an extra battery on arm 3: Pg3 1.876, H33 0.512 (= +~25 g at the arm-3 tip).
+
 ## Triple rig-mode controllers and estimator (2026-12-04) [SIM]
 From the cloud tests in [debug/2026-12-04_rig-mode-rl-slow.md](debug/2026-12-04_rig-mode-rl-slow.md) (Ryan/Claude); code ChatGPT-Pendulum-Project `claude/project-thread-7c7u79` `RL_Triple_Rig/`, commit 1119ed7.
 
