@@ -28,3 +28,7 @@ Fill slide 25 (Comparison of Results: triple sim vs real rig) and slide 26 (Inte
 
 ## Open questions and next steps
 - If the 12-11 rigfit-plan runs happened, push their logs and update slide 25's swing-up row.
+
+## Follow-up 2026-12-14 12:20 (local)
+- Barney asked for a high-fps render to slow down: `Gate3/triple_swingup_alu_arm1_1440p_1000fps.mp4` (Claude project files), 2560x1440, one frame per 1 ms physics step = 1000 fps, 0-6.5 s (catch ~3.25 s + ~3 s standing, per Barney), 8x MSAA, 8192 shadow map, H.264 High crf 14. Renderer `Gate3/render_hifps.py` (hooks mj_step in the a18 env, renders frame ranges, chunks joined with ffmpeg concat) [SIM].
+- The first edited deck would not open in PowerPoint: the builder deleted slide 25's old video but its p:timing still pointed at that shape id. A fixed copy and `fix_slide25_timing.py` were made in another thread (`Gate3/Gate 3 Presentation_slides25-26_fixed.pptx`). Gotcha: when a python-pptx script removes a media shape, also fix the slide's `p:timing` references.
