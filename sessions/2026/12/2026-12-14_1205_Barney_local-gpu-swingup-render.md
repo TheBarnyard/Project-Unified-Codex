@@ -34,3 +34,12 @@ fidelity, ending ~2-3 s after the catch, rendered on his own PC/GPU so it is fas
 
 ## Open questions and next steps
 - Not yet run on Ryan's PC (RTX 4060): check speed and that the pip ffmpeg has NVENC (else `winget install Gyan.FFmpeg`).
+
+## Follow-up (12:20-12:45)
+- v2: v1 failed on Ryan's PC (h264_nvenc, 5120x2880 -> 1440p) with no ffmpeg message; the encoder check now test-runs
+  the exact command at the real frame size and falls back h264_nvenc -> hevc_nvenc -> x264, and ffmpeg logs are printed.
+- The 1000 fps master plays choppy in Media Player and VLC (players drop most frames) [HW: Ryan's PC]. v3 adds
+  `make_playable.py` (run automatically): 60 fps real time + slow motion 4.2x / 8.3x / 16.7x using every 4th / 2nd /
+  every 1 ms frame (no interpolation), and a bigger bold HUD.
+- 5K output: rendering time is the same, but H.264 NVENC is capped at 4096 px wide and 5K at 1000 fps is above the HEVC
+  level limits; Ryan chose to stay at 1440p.
