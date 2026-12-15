@@ -28,3 +28,6 @@ Project Notes 8 covering everything since PN07 (which ended 2026-12-02), same fo
 
 ## Open questions and next steps
 - None from this session.
+
+## Follow-up
+- Barney asked for max 3 pages: `PN08/PN08_Ryan_Barney_short.docx` (+ PDF, build/build_short.py), 3 pages incl. sources, 3 tables (model error, train loop rounds, rig-fit plan sim). The 6-page version is kept.
